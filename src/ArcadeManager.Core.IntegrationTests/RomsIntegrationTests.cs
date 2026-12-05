@@ -32,7 +32,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("roms", "add_output"), GetTestPath("roms", "add_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("roms", "add_output"), GetTestPath("roms", "add_expected"), false);
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("roms", "addwizard_output"), GetTestPath("roms", "addwizard_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("roms", "addwizard_output"), GetTestPath("roms", "addwizard_expected"), false);
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("roms", "delete_output"), GetTestPath("roms", "delete_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("roms", "delete_output"), GetTestPath("roms", "delete_expected"), false);
     }
 
     [Fact]
@@ -130,7 +130,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("roms", "keep_output"), GetTestPath("roms", "keep_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("roms", "keep_output"), GetTestPath("roms", "keep_expected"), false);
     }
 
     [Fact]

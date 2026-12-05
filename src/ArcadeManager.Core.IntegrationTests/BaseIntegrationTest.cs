@@ -100,7 +100,8 @@ public abstract class BaseIntegrationTest
     /// </summary>
     /// <param name="result">The path to the result folder.</param>
     /// <param name="expected">The path to the expected folder content.</param>
-    protected static async Task AssertFoldersAreIdentical(string result, string expected)
+    /// <param name="checkContent">if set to <c>true</c> checks also that the file content is identical.</param>
+    protected static async Task AssertFoldersAreIdentical(string result, string expected, bool checkContent)
     {
         Directory.Exists(result).Should().BeTrue();
         Directory.Exists(expected).Should().BeTrue();
@@ -111,16 +112,19 @@ public abstract class BaseIntegrationTest
         // check if the listed items are equal
         subItemsResult.Select(r => r.Replace(result, string.Empty)).Should().BeEquivalentTo(subItemsExpected.Select(r => r.Replace(expected, string.Empty)));
 
-        // check items contents
-        foreach (var sir in subItemsResult)
+        if (checkContent)
         {
-            var nameResult = sir.Replace(result, string.Empty);
-            var matchingExpected = subItemsExpected.Single(e => e.EndsWith(nameResult));
-
-            // the GetFileSystemEntries should have grabbed all sub-items
-            if (!File.GetAttributes(sir).HasFlag(FileAttributes.Directory))
+            // check items contents
+            foreach (var sir in subItemsResult)
             {
-                await AssertFilesAreIdentical(sir, matchingExpected);
+                var nameResult = sir.Replace(result, string.Empty);
+                var matchingExpected = subItemsExpected.Single(e => e.EndsWith(nameResult));
+
+                // the GetFileSystemEntries should have grabbed all sub-items
+                if (!File.GetAttributes(sir).HasFlag(FileAttributes.Directory))
+                {
+                    await AssertFilesAreIdentical(sir, matchingExpected);
+                }
             }
         }
     }

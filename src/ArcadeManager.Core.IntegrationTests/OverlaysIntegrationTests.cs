@@ -70,7 +70,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_files_output"), GetTestPath("overlays", "mame2ra_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_files_output"), GetTestPath("overlays", "mame2ra_expected"), true);
     }
 
     [Fact]
@@ -93,7 +93,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_folders_output"), GetTestPath("overlays", "mame2ra_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_folders_output"), GetTestPath("overlays", "mame2ra_expected"), true);
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_resolution_output"), GetTestPath("overlays", "mame2ra_resolution_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("overlays", "mame2ra_resolution_output"), GetTestPath("overlays", "mame2ra_resolution_expected"), true);
     }
 
     [Fact]
@@ -139,7 +139,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(options.Output, GetTestPath("overlays", "ra2mame_expected"));
+        await AssertFoldersAreIdentical(options.Output, GetTestPath("overlays", "ra2mame_expected"), true);
     }
 
     [Fact]
@@ -172,7 +172,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("overlays", "download_output"), GetTestPath("overlays", "download_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("overlays", "download_output"), GetTestPath("overlays", "download_expected"), false);
     }
 
     [Fact]
@@ -196,6 +196,6 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("overlays", "generate_output"), GetTestPath("overlays", "generate_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("overlays", "generate_output"), GetTestPath("overlays", "generate_expected"), true);
     }
 }

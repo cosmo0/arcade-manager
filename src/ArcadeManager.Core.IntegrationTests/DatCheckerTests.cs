@@ -35,7 +35,7 @@ public class DatCheckerTests : BaseIntegrationTest
 
         // assert
         A.CallTo(() => messageHandler.ProgressError(A<Exception>._)).MustNotHaveHappened();
-        await AssertFoldersAreIdentical(GetTestPath("roms", "checkdat_changetype_output"), GetTestPath("roms", "checkdat_changetype_expected"));
+        await AssertFoldersAreIdentical(GetTestPath("roms", "checkdat_changetype_output"), GetTestPath("roms", "checkdat_changetype_expected"), true);
     }
 
     [Fact]
