@@ -25,7 +25,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
             Selection = GetTestPath("roms", "add_output")
         };
 
-        CleanupFolder(options.Selection, true);
+        CleanupFolder(options.Selection);
 
         // act
         await sut.Add(options, messageHandler);
@@ -82,7 +82,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
             Selection = GetTestPath("roms", "delete_output")
         };
 
-        CleanupFolder(options.Selection, true);
+        CleanupFolder(options.Selection);
         CopyFolder(GetTestPath("romset"), options.Selection);
 
         // act
@@ -122,7 +122,7 @@ public class RomsIntegrationTests : BaseIntegrationTest
             Selection = GetTestPath("roms", "keep_output")
         };
 
-        CleanupFolder(options.Selection, true);
+        CleanupFolder(options.Selection);
         CopyFolder(GetTestPath("romset"), options.Selection);
 
         // act

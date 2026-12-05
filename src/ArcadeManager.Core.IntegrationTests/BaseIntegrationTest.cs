@@ -77,6 +77,15 @@ public abstract class BaseIntegrationTest
 
             AssertImagesAreIdentical(resultContent, expectedContent);
         }
+        else if (result.EndsWith(".zip"))
+        {
+            // we're using an app component in a test... not great but it's so much easier than duplicating it
+            var fs = new FileSystem(A.Fake<IEnvironment>());
+            var resultFiles = fs.GetZipFiles(result, false);
+            var expectedFiles = fs.GetZipFiles(expected, false);
+
+            resultFiles.Should().BeEquivalentTo(expectedFiles);
+        }
         else
         {
             var resultContent = await File.ReadAllLinesAsync(result, TestContext.Current.CancellationToken);
@@ -147,18 +156,14 @@ public abstract class BaseIntegrationTest
     /// Cleanups the specified folder.
     /// </summary>
     /// <param name="folder">The path to the folder.</param>
-    /// <param name="recreate">if set to <c>true</c> recreate the folder after deletion.</param>
-    protected static void CleanupFolder(string folder, bool recreate)
+    protected static void CleanupFolder(string folder)
     {
         if (Directory.Exists(folder))
         {
             Directory.Delete(folder, true);
         }
 
-        if (recreate)
-        {
-            Directory.CreateDirectory(folder);
-        }
+        Directory.CreateDirectory(folder);
     }
 
     /// <summary>

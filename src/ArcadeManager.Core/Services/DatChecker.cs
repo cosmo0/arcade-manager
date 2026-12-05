@@ -38,7 +38,7 @@ public class DatChecker(IFileSystem fs, ICsvFile csvFile, IDatFile datFile) : ID
 
         fs.DirectoryEnsure(args.TargetFolder);
 
-        messageHandler.Progress("Reading DAT file", 0, 0);
+        messageHandler.Progress("Reading files list", 0, 0);
         var filesInRomset = fs.FilesGetList(args.Romset, "*.zip");
 
         // if the other folder is empty, look in the other files of the romset
@@ -109,6 +109,13 @@ public class DatChecker(IFileSystem fs, ICsvFile csvFile, IDatFile datFile) : ID
             var zipFile = zipFiles.FirstOrDefault(zf => zf.Name.Equals(gameFile.Name, StringComparison.InvariantCultureIgnoreCase));
 
             CheckFileOfGame(game, gameFile, zipFile, checkSha1);
+        }
+
+        // check for missing files
+        var missing = game.RomFiles.Where(rf => !zipFiles.Any(zf => zf.Name ==  rf.Name)).Select(rf => rf.Name);
+        foreach (var m in missing)
+        {
+            game.Error(ErrorReason.MissingFile, $"Missing file {m} in zip", m);
         }
 
         // if the set is merged, check the parent's files in the zip

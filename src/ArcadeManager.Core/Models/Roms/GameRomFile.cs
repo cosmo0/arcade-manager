@@ -11,8 +11,45 @@ namespace ArcadeManager.Core.Models.Roms;
 [DebuggerDisplay("{Path} \\ {Name} ({Crc})")]
 public class GameRomFile : IGameRomFile
 {
-    [JsonIgnore]
-    public GameRom Rom { get; set; }
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GameRomFile"/> class.
+    /// </summary>
+    public GameRomFile()
+    { }
+
+    /// <summary>
+    /// Copies an instance of the <see cref="GameRomFile"/> class.
+    /// </summary>
+    /// <param name="source">The source to copy.</param>
+    public GameRomFile(GameRomFile source)
+    {
+        this.Crc = source.Crc;
+        this.Name = source.Name;
+        this.Path = source.Path;
+        this.Rom = source.Rom;
+        this.Sha1 = source.Sha1;
+        this.Size = source.Size;
+    }
+
+    /// <summary>
+    /// Gets or sets the file CRC
+    /// </summary>
+    public string Crc { get; set; }
+
+    /// <summary>
+    /// Gets or sets the error details
+    /// </summary>
+    public string ErrorDetails { get; set; }
+
+    /// <summary>
+    /// Gets or sets the error reason
+    /// </summary>
+    public ErrorReason ErrorReason { get; set; } = ErrorReason.None;
+
+    /// <summary>
+    /// Gets a value indicating whether this rom file has an error
+    /// </summary>
+    public bool HasError => ErrorReason != ErrorReason.None;
 
     /// <summary>
     /// Gets or sets the file name (including extension)
@@ -24,15 +61,8 @@ public class GameRomFile : IGameRomFile
     /// </summary>
     public string Path { get; set; }
 
-    /// <summary>
-    /// Gets or sets the file size
-    /// </summary>
-    public long Size { get; set; }
-
-    /// <summary>
-    /// Gets or sets the file CRC
-    /// </summary>
-    public string Crc { get; set; }
+    [JsonIgnore]
+    public GameRom Rom { get; set; }
 
     /// <summary>
     /// Gets or sets the file SHA1 hash
@@ -40,26 +70,9 @@ public class GameRomFile : IGameRomFile
     public string Sha1 { get; set; }
 
     /// <summary>
-    /// Gets a value indicating whether this rom file has an error
+    /// Gets or sets the file size
     /// </summary>
-    public bool HasError => ErrorReason != ErrorReason.None;
-
-    /// <summary>
-    /// Gets or sets the error reason
-    /// </summary>
-    public ErrorReason ErrorReason { get; set; } = ErrorReason.None;
-
-    /// <summary>
-    /// Gets or sets the error details
-    /// </summary>
-    public string ErrorDetails { get; set; }
-
-    public ReadOnlyGameRomFile ToReadOnly(string filePath) {
-        var fileName = System.IO.Path.GetFileName(filePath);
-        var folderName = System.IO.Path.GetDirectoryName(filePath);
-
-        return new ReadOnlyGameRomFile(fileName, folderName, Name, Path, Size, Crc, Sha1);
-    }
+    public long Size { get; set; }
 
     /// <summary>
     /// Creates a new rom file info from a XML node from the DAT
@@ -86,5 +99,13 @@ public class GameRomFile : IGameRomFile
             Sha1 = romXml.Attribute("sha1")?.Value,
             Rom = game
         };
+    }
+
+    public ReadOnlyGameRomFile ToReadOnly(string filePath)
+    {
+        var fileName = System.IO.Path.GetFileName(filePath);
+        var folderName = System.IO.Path.GetDirectoryName(filePath);
+
+        return new ReadOnlyGameRomFile(fileName, folderName, Name, Path, Size, Crc, Sha1);
     }
 }

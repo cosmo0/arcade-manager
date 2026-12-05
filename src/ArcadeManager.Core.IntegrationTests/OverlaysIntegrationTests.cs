@@ -62,8 +62,8 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             Source = GetTestPath("overlays", "mame_files")
         };
 
-        CleanupFolder(options.OutputRoms, true);
-        CleanupFolder(options.OutputOverlays, true);
+        CleanupFolder(options.OutputRoms);
+        CleanupFolder(options.OutputOverlays);
 
         // act
         await sut.ConvertMameToRa(options, messageHandler);
@@ -85,8 +85,8 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             Source = GetTestPath("overlays", "mame_folders")
         };
 
-        CleanupFolder(options.OutputRoms, true);
-        CleanupFolder(options.OutputOverlays, true);
+        CleanupFolder(options.OutputRoms);
+        CleanupFolder(options.OutputOverlays);
 
         // act
         await sut.ConvertMameToRa(options, messageHandler);
@@ -109,8 +109,8 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             TargetResolution = "1280x720"
         };
 
-        CleanupFolder(options.OutputRoms, true);
-        CleanupFolder(options.OutputOverlays, true);
+        CleanupFolder(options.OutputRoms);
+        CleanupFolder(options.OutputOverlays);
 
         // act
         await sut.ConvertMameToRa(options, messageHandler);
@@ -132,7 +132,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             Zip = false
         };
 
-        CleanupFolder(options.Output, true);
+        CleanupFolder(options.Output);
 
         // act
         await sut.ConvertRaToMame(options, messageHandler);
@@ -155,7 +155,7 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             Height = 720
         };
 
-        CleanupFolder(GetTestPath("overlays", "download_output"), true);
+        CleanupFolder(GetTestPath("overlays", "download_output"));
 
         // arrange: copy (fake) roms folder
         CopyFolder(GetTestPath("overlays", "download"), options.RomFolders[0]);
@@ -185,8 +185,8 @@ public class OverlaysIntegrationTests : BaseIntegrationTest
             RomsFolder = GetTestPath("overlays", "generate_output", "roms")
         };
 
-        CleanupFolder(options.RomsFolder, true);
-        CleanupFolder(options.ImagesFolder, true);
+        CleanupFolder(options.RomsFolder);
+        CleanupFolder(options.ImagesFolder);
 
         // arrange: copy source images in the output
         CopyFolder(GetTestPath("overlays", "generate_images"), options.ImagesFolder);

@@ -37,7 +37,7 @@ public class CsvIntegrationTests : BaseIntegrationTest
         // arrange
         var main = GetTestPath("csv", "convertini.ini");
         var target = GetTestPath("csv", "convertini_result");
-        CleanupFolder(target, true);
+        CleanupFolder(target);
         var expected = GetTestPath("csv", "convertini_expected");
 
         // act
