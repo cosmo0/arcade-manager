@@ -5,9 +5,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Csv" Version="2.0.245" />
-    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.0.0" />
-    <PackageReference Include="Markdig" Version="1.4.0" />
+    <PackageReference Include="Csv" Version="3.0.0" />
+    <PackageReference Include="Magick.NET-Q16-AnyCPU" Version="15.1.1" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
   </ItemGroup>
 
 </Project>
