@@ -12,7 +12,7 @@ namespace ArcadeManager.Core.Services;
 /// Localization management
 /// </summary>
 public class Localizer : ILocalizer {
-    private static readonly List<string> _locales = ["en", "fr", "ru", "sv", "ta", "uk"];
+    private static readonly List<string> _locales = ["en", "fr", "ru", "sv", "ta", "uk", "pl"];
 
     private readonly Dictionary<string, Dictionary<string, string>> translations = [];
 
@@ -166,8 +166,8 @@ public class Localizer : ILocalizer {
                 return $"{code}_NO_LANGUAGE";
             }
 
-            // fallback on english
-            if (!t.TryGetValue(code, out var translation) && !language.Equals("en", StringComparison.InvariantCultureIgnoreCase)) {
+            // fallback on english if no translation or empty
+            if ((!t.TryGetValue(code, out var translation) || string.IsNullOrWhiteSpace(translation)) && !language.Equals("en", StringComparison.InvariantCultureIgnoreCase)) {
                 return GetTranslationForLanguage(code, "en");
             }
 
