@@ -36,7 +36,7 @@ h3 a {
     .mainmenu a.navmenu .card .card-footer {
         color: #0c55a3;
         background-color: #ffffff;
-        transition-property: background-color color;
+        transition-property: background-color;
         transition-duration: 0.3s;
         transition-timing-function: ease-in-out;
     }
